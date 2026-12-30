@@ -69,21 +69,23 @@ test('nothing is created when the job offer is invalid', function (): void {
     expect(Organization::count())->toBe(0);
 });
 
-test('guests have to solve the captcha, a wrong answer gets a new one', function (): void {
+test('guests have to solve the captcha, a wrong solution gets a new challenge', function (): void {
     config(['captcha.disable' => false]);
 
     $component = fillJobOffer(Livewire::test(SubmitOffer::class))
-        ->assertSee('alt="Captcha"', false)
-        ->set('captcha', 'wrong');
-    $before = $component->get('captchaSrc');
-
-    $component->call('save')
+        ->assertSee('<altcha-widget', false)
+        ->set('captcha', 'wrong')
+        ->call('save')
         ->assertHasErrors(['captcha'])
-        ->assertSet('captcha', '');
+        ->assertSet('captcha', '')
+        ->assertDispatched('captcha-reset');
 
-    expect($component->get('captchaSrc'))->not->toBe($before)
-        ->and(Organization::count())->toBe(0)
+    expect(Organization::count())->toBe(0)
         ->and(JobOffer::count())->toBe(0);
+
+    $component->set('captcha', solveCaptcha())->call('save')->assertHasNoErrors();
+
+    expect(JobOffer::count())->toBe(1);
 });
 
 test('logged in organisations submit without captcha and without a new account', function (): void {
@@ -92,7 +94,7 @@ test('logged in organisations submit without captcha and without a new account',
     $this->actingAs($organization);
 
     fillJobOffer(Livewire::test(SubmitOffer::class))
-        ->assertDontSee('alt="Captcha"', false)
+        ->assertDontSee('<altcha-widget', false)
         ->call('save')
         ->assertHasNoErrors()
         ->assertRedirect(route('jobs.mine'));
@@ -137,16 +139,6 @@ test('organisations with an account are not asked for their company data again',
 
     fillJobOffer(Livewire::test(SubmitOffer::class))->call('save')->assertHasNoErrors();
     expect(Organization::count())->toBe(1);
-});
-
-test('a new captcha can be asked for', function (): void {
-    config(['captcha.disable' => false]);
-
-    $component = Livewire::test(SubmitOffer::class)->set('captcha', 'abc');
-    $before = $component->get('captchaSrc');
-
-    $component->call('refreshCaptcha')->assertSet('captcha', '');
-    expect($component->get('captchaSrc'))->not->toBe($before);
 });
 
 test('pasted addresses lose the part shown in front of the input', function (): void {

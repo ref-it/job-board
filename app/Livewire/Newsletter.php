@@ -55,8 +55,6 @@ class Newsletter extends Component
         }
 
         $this->languages = [app()->getLocale()];
-
-        $this->initCaptcha();
     }
 
     public function subscribe(): void

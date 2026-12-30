@@ -282,3 +282,14 @@ ui-editor [data-slot=content] a {
     }
 }
 
+/* the spam protection: colours of the page, also in dark mode */
+altcha-widget {
+    color-scheme: light;
+    --altcha-color-primary: var(--color-accent);
+    --altcha-color-primary-content: var(--color-accent-foreground);
+    --altcha-max-width: 100%;
+}
+
+.dark altcha-widget {
+    color-scheme: dark;
+}

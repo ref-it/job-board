@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\CaptchaController;
 use App\Http\Controllers\LanguageController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProfileController;
@@ -25,6 +26,8 @@ use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', Start::class)->name('start');
+// many people may share an address, e.g. on campus
+Route::get('/captcha/challenge', CaptchaController::class)->middleware('throttle:120,1')->name('captcha.challenge');
 // the job offers are listed on the start page
 Route::redirect('/jobs', '/');
 // submitting works without an account too - one is created along the way

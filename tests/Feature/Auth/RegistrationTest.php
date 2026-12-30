@@ -24,7 +24,7 @@ test('new users can register', function (): void {
 test('registering needs the captcha', function (): void {
     config(['captcha.disable' => false]);
 
-    $this->get('/register')->assertOk()->assertSee('alt="Captcha"', false);
+    $this->get('/register')->assertOk()->assertSee('<altcha-widget', false);
     $this->post('/register', [
         'name' => 'Test User',
         'email' => 'test@example.com',
@@ -34,6 +34,16 @@ test('registering needs the captcha', function (): void {
     ])->assertSessionHasErrors(['captcha']);
 
     expect(Organization::count())->toBe(0);
+
+    $this->post('/register', [
+        'name' => 'Test User',
+        'email' => 'test@example.com',
+        'password' => 'password',
+        'password_confirmation' => 'password',
+        'captcha' => solveCaptcha(),
+    ])->assertSessionHasNoErrors();
+
+    expect(Organization::count())->toBe(1);
 });
 
 test('registrations are limited per hour', function (): void {

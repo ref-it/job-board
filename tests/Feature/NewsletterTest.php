@@ -292,13 +292,17 @@ test('a visitor cannot send confirmation emails without limit', function (): voi
 test('the captcha has to be solved', function (): void {
     config(['captcha.disable' => false]);
 
-    Livewire::test(Newsletter::class)
+    $component = Livewire::test(Newsletter::class)
         ->set('email', 'student@example.org')
         ->set('captcha', 'wrong')
         ->call('subscribe')
-        ->assertHasErrors('captcha');
-
+        ->assertHasErrors('captcha')
+        ->assertDispatched('captcha-reset');
     expect(NewsletterSubscription::count())->toBe(0);
+
+    $component->set('captcha', solveCaptcha())->call('subscribe')->assertHasNoErrors();
+
+    expect(NewsletterSubscription::count())->toBe(1);
 });
 
 test('administrators see the subscribers and can delete them', function (): void {

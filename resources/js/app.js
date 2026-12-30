@@ -79,6 +79,23 @@ document.addEventListener('alpine:init', () => {
         },
     }));
 
+    // The ALTCHA widget (x-ref="widget"). It solves its challenge when the form
+    // is sent - by itself only the first time: after an error, or once the
+    // solution has expired, it has to be reset before.
+    Alpine.data('captcha', () => ({
+        init() {
+            import('./captcha.js');
+        },
+        renew(event) {
+            if (event.target.contains(this.$el) && ['error', 'expired'].includes(this.$refs.widget.getState?.())) {
+                this.reset();
+            }
+        },
+        reset() {
+            this.$refs.widget.reset?.();
+        },
+    }));
+
     // Square crop of an uploaded logo: keeps the selection on the image and
     // sends its position in the pixels of the original image to Livewire,
     // which crops the uploaded file itself (see App\Livewire\Profile\Logo)

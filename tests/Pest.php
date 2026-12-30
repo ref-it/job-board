@@ -1,8 +1,14 @@
 <?php
 
+use AltchaOrg\Altcha\Algorithm\Pbkdf2;
+use AltchaOrg\Altcha\Altcha;
+use AltchaOrg\Altcha\Challenge;
+use AltchaOrg\Altcha\Payload;
+use AltchaOrg\Altcha\SolveChallengeOptions;
 use App\Livewire\Jobs\SubmitOffer;
 use App\Models\PageText;
 use App\Models\PlaceName;
+use App\Support\Captcha;
 use App\Support\Geocoder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Laravel\Socialite\Facades\Socialite;
@@ -60,6 +66,25 @@ function fakeOidcUser(array $claims = []): void
     ])->setAccessTokenResponseBody(['id_token' => 'id-token-value']);
 
     fakeOidcProvider()->shouldReceive('user')->andReturn($user);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Spam protection
+|--------------------------------------------------------------------------
+*/
+
+/**
+ * What the widget sends for a new challenge - with less work than usual
+ */
+function solveCaptcha(): string
+{
+    config(['captcha.cost' => 10, 'captcha.max_counter' => 20]);
+
+    $challenge = Challenge::fromArray(Captcha::challenge());
+    $solution = new Altcha()->solveChallenge(new SolveChallengeOptions($challenge, new Pbkdf2)) ?? throw new RuntimeException('Not solved');
+
+    return new Payload($challenge, $solution)->toBase64();
 }
 
 /*

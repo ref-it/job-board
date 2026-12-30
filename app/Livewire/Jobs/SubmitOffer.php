@@ -14,6 +14,7 @@ use App\Notifications\AccountCreated;
 use App\Notifications\JobOfferReceived;
 use App\Notifications\JobOfferSubmitted;
 use App\Rules\UnusedAccountEmail;
+use App\Support\Captcha;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
@@ -64,8 +65,6 @@ class SubmitOffer extends Component
         $this->form->published_from = today()->format('Y-m-d');
         $this->form->published_until = today()->addMonth()->format('Y-m-d');
         $this->form->language = app()->getLocale();
-
-        $this->initCaptcha();
     }
 
     public function save(): void
@@ -170,7 +169,7 @@ class SubmitOffer extends Component
      */
     protected function needsCaptcha(): bool
     {
-        return ! auth('web')->check() && ! config('captcha.disable');
+        return ! auth('web')->check() && Captcha::enabled();
     }
 
     /**
