@@ -1,5 +1,131 @@
 # Jobs
 
+## Installation
+
+### Voraussetzungen
+
+- PHP ab 8.4 mit den Erweiterungen `dom`, `fileinfo`, `gd`, `mbstring`, `openssl`, `zip` sowie
+  `pdo_mysql` (MariaDB) oder `pdo_pgsql` (PostgreSQL); `curl` wird empfohlen
+- [Composer](https://getcomposer.org) 2
+- Node.js 20.19+ oder ab 22.12, nur zum Bauen der Oberfläche
+- MariaDB oder PostgreSQL mit einer leeren Datenbank
+- eine Lizenz für [Flux Pro](https://fluxui.dev), ohne sie schlägt `composer install` fehl
+- für den Verwaltungsbereich ein OpenID-Connect-Provider, z. B. Keycloak
+
+### Produktivbetrieb
+
+1. Code holen und die Zugangsdaten für Flux Pro hinterlegen. Sie landen in `auth.json`, die nicht
+   ins Repository gehört:
+
+   ```bash
+   git clone https://github.com/ref-it/job-board.git
+   cd job-board
+   composer config http-basic.composer.fluxui.dev "E-MAIL" "LIZENZSCHLÜSSEL"
+   ```
+
+2. Abhängigkeiten installieren und die Oberfläche bauen:
+
+   ```bash
+   composer install --no-dev
+   npm ci
+   npm run build
+   ```
+
+3. Konfiguration anlegen:
+
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
+
+   Danach die `.env` anpassen, mindestens:
+
+   | Variable | Wert |
+   |---|---|
+   | `APP_ENV`, `APP_DEBUG` | `production` und `false` |
+   | `APP_URL` | die öffentliche Adresse mit `https://`, siehe [Betrieb](#betrieb) |
+   | `DB_*` | Zugang zur Datenbank |
+   | `MAIL_*` | Mailserver, dazu `MAIL_MAILER=smtp`. Mit der Vorgabe `log` werden keine E-Mails verschickt, und Organisationen können ihre Adresse nicht bestätigen |
+   | `OIDC_*` | Zugang zum Provider und `OIDC_ADMIN_GROUPS`, siehe [Nutzergruppen](#nutzergruppen) |
+   | `SESSION_SECURE_COOKIE` | `true`, damit Cookies nur über HTTPS gesendet werden |
+
+   Beim OpenID-Connect-Provider `<APP_URL>/auth/callback` als Redirect-URI, `<APP_URL>` als
+   Post-Logout-Redirect-URI und `<APP_URL>/auth/backchannel-logout` für den Back-Channel Logout
+   eintragen. Alle weiteren Variablen sind in `.env.example` beschrieben.
+
+4. Datenbank einrichten:
+
+   ```bash
+   php artisan migrate --force
+   php artisan db:seed --class=CategorySeeder --force   # optional: übliche Kategorien
+   php artisan db:seed --class=CourseSeeder --force     # optional: Studiengänge der TU Ilmenau
+   php artisan places:import                            # Orte für Karte und Umkreissuche
+   ```
+
+   `db:seed` nicht ohne `--class` ausführen: Das legt Beispielorganisationen mit dem Passwort
+   `password` an.
+
+5. Den Webserver auf das Verzeichnis `public/` zeigen lassen, nicht auf das Projektverzeichnis.
+   `storage/` und `bootstrap/cache/` müssen für PHP beschreibbar sein. Beispiele stehen in der
+   [Laravel-Dokumentation](https://laravel.com/docs/deployment#server-configuration).
+
+6. Den Scheduler als Cronjob einrichten. Er verschickt den Newsletter und löscht inaktive Konten
+   nach Vorwarnung:
+
+   ```cron
+   * * * * * cd /pfad/zu/job-board && php artisan schedule:run >> /dev/null 2>&1
+   ```
+
+   Ein Queue-Worker ist nicht nötig.
+
+7. Konfiguration, Routen und Views zwischenspeichern:
+
+   ```bash
+   php artisan optimize
+   ```
+
+   Nach jeder Änderung an der `.env` erneut ausführen, sonst wirkt sie nicht.
+
+Zum Schluss die [Seitentexte](#seitentexte) eintragen und bei Bedarf ein Logo ablegen
+([Branding](#branding)).
+
+### Aktualisieren
+
+Vorher die Datenbank und `storage/app/` (Logos der Organisationen) sichern.
+
+```bash
+php artisan down
+git pull
+composer install --no-dev
+npm ci && npm run build
+php artisan migrate --force
+php artisan optimize
+php artisan up
+```
+
+### Lokale Entwicklung
+
+Zugangsdaten für Flux Pro wie oben hinterlegen, dann:
+
+```bash
+composer install
+npm ci
+cp .env.example .env
+php artisan key:generate
+```
+
+In der `.env` die Datenbank eintragen und `APP_URL=http://localhost:8000` setzen, danach:
+
+```bash
+php artisan migrate --seed
+composer dev
+```
+
+`composer dev` startet Webserver, Log-Ausgabe und Vite, die Anwendung läuft unter
+<http://localhost:8000>. Die Beispieldaten enthalten das Konto `test@example.com` mit dem Passwort
+`password`. E-Mails landen in `storage/logs/laravel.log`. `composer check` führt Codestil, Rector,
+PHPStan und Tests aus.
+
 ## Branding
 
 Oben links wird `APP_NAME` als Text angezeigt. Für ein Logo legst du `logo.svg` (große

@@ -10,6 +10,9 @@
     "license": "EUPL-1.2",
     "require": {
         "php": "^8.4",
+        "ext-gd": "*",
+        "ext-mbstring": "*",
+        "ext-pdo": "*",
         "ext-zip": "*",
         "diglactic/laravel-breadcrumbs": "^10.1",
         "laravel/framework": "^13.0",
@@ -36,6 +39,11 @@
         "pestphp/pest-plugin-phpstan": "^5.3",
         "phpstan/phpstan-mockery": "^2.0",
         "rector/rector": "^2.9"
+    },
+    "suggest": {
+        "ext-curl": "Recommended for requests to the OpenID Connect provider and GeoNames.",
+        "ext-pdo_mysql": "Required to use MariaDB.",
+        "ext-pdo_pgsql": "Required to use PostgreSQL."
     },
     "autoload": {
         "psr-4": {
