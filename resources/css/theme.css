@@ -1,0 +1,17 @@
+@theme {
+    /* as on stura-ilmenau.de: Merriweather for headings, the StuRa yellow for accents in dark areas */
+    --font-heading: 'Merriweather Variable', Georgia, ui-serif, serif;
+    --color-stura: #ffd700;
+
+    --color-accent: var(--color-sky-700);
+    --color-accent-content: var(--color-sky-700);
+    --color-accent-foreground: var(--color-white);
+}
+
+@layer theme {
+    .dark {
+        --color-accent: var(--color-yellow-400);
+        --color-accent-content: var(--color-yellow-300);
+        --color-accent-foreground: var(--color-yellow-950);
+    }
+}

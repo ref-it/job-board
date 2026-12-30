@@ -1,0 +1,47 @@
+<?php
+
+/*
+ * Login, registration and profile of organisations
+ */
+
+return [
+    'dashboard' => 'Dashboard',
+    'logged_in' => 'Sie sind angemeldet!',
+    'confirm_password' => 'Passwort bestätigen',
+    'secure_area' => 'Dies ist ein geschützter Bereich. Bitte bestätigen Sie Ihr Passwort, bevor Sie fortfahren.',
+    'password' => 'Passwort',
+    'confirm' => 'Bestätigen',
+    'forgot_password' => 'Passwort vergessen?',
+    'forgot_password_text' => 'Haben Sie Ihr Passwort vergessen? Kein Problem. Teilen Sie uns Ihre E-Mail-Adresse mit, und wir senden Ihnen einen Link, über den Sie ein neues Passwort festlegen können.',
+    'email' => 'E-Mail-Adresse',
+    'send_reset_link' => 'Link zum Zurücksetzen senden',
+    'log_in' => 'Anmelden',
+    'remember_me' => 'Angemeldet bleiben',
+    'register' => 'Registrieren',
+    'name' => 'Name',
+    'already_registered' => 'Bereits registriert?',
+    'reset_password' => 'Passwort zurücksetzen',
+    'verify_email' => 'E-Mail-Adresse bestätigen',
+    'verify_email_text' => 'Vielen Dank für Ihre Registrierung! Bitte bestätigen Sie zuerst Ihre E-Mail-Adresse über den Link, den wir Ihnen gerade geschickt haben. Falls Sie keine E-Mail erhalten haben, senden wir Ihnen gerne eine neue.',
+    'verification_link_sent_registration' => 'Ein neuer Bestätigungslink wurde an die E-Mail-Adresse geschickt, die Sie bei der Registrierung angegeben haben.',
+    'resend_verification' => 'Bestätigungslink erneut senden',
+    'log_out' => 'Abmelden',
+    'profile' => 'Profil',
+    'delete_account' => 'Konto löschen',
+    'delete_account_text' => 'Wenn Sie Ihr Konto löschen, werden alle zugehörigen Daten, auch Ihre Job-Angebote, dauerhaft gelöscht. Sichern Sie vorher alle Informationen, die Sie behalten möchten.',
+    'delete_account_confirm' => 'Möchten Sie Ihr Konto wirklich löschen?',
+    'delete_account_confirm_text' => 'Wenn Sie Ihr Konto löschen, werden alle zugehörigen Daten dauerhaft gelöscht. Bitte geben Sie zur Bestätigung Ihr Passwort ein.',
+    'cancel' => 'Abbrechen',
+    'update_password' => 'Passwort ändern',
+    'update_password_text' => 'Verwenden Sie ein langes, zufälliges Passwort, damit Ihr Konto sicher bleibt.',
+    'current_password' => 'Aktuelles Passwort',
+    'email_password_hint' => 'Nur nötig, wenn Sie die E-Mail-Adresse ändern.',
+    'new_password' => 'Neues Passwort',
+    'saved' => 'Gespeichert.',
+    'save' => 'Speichern',
+    'profile_information' => 'Profilinformationen',
+    'profile_information_text' => 'Ändern Sie den Namen Ihrer Organisation und die E-Mail-Adresse Ihres Kontos.',
+    'email_unverified' => 'Ihre E-Mail-Adresse ist noch nicht bestätigt.',
+    'resend_verification_link' => 'Klicken Sie hier, um den Bestätigungslink erneut zu erhalten.',
+    'verification_link_sent' => 'Ein neuer Bestätigungslink wurde an Ihre E-Mail-Adresse geschickt.',
+];

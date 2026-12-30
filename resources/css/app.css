@@ -1,0 +1,284 @@
+@import 'tailwindcss';
+@import '@fontsource/adwaita-sans/400.css';
+@import '@fontsource/adwaita-sans/400-italic.css';
+@import '@fontsource/adwaita-sans/500.css';
+@import '@fontsource/adwaita-sans/600.css';
+@import '@fontsource/adwaita-sans/700.css';
+@import '@fontsource/adwaita-sans/700-italic.css';
+@import '@fontsource-variable/merriweather/index.css';
+@import '../../vendor/livewire/flux/dist/flux.css';
+@import './theme.css';
+
+@source '../views';
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+    --font-sans: 'Adwaita Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji';
+    --livewire-progress-bar-color: var(--color-accent-content) !important;
+}
+
+body {
+    @apply h-full overflow-hidden bg-zinc-50 dark:bg-zinc-900;
+    word-wrap: break-word;
+    hyphens: auto;
+}
+
+main {
+    @apply h-full overflow-y-auto;
+    container-type: inline-size;
+}
+
+main > div {
+    @apply w-full max-w-7xl;
+    margin: 0 auto;
+}
+
+/* outside the administration as wide as on stura-ilmenau.de; the bars across
+   the whole width (.sticky-bar, .form-footer below) line up with it */
+.public-layout main > div {
+    @apply max-w-[90rem];
+}
+
+.public-layout .sticky-bar,
+.public-layout .form-footer {
+    padding-inline: max(1.5rem, calc((100cqw - 90rem) / 2 + 1.5rem));
+
+    @variant sm {
+        padding-inline: max(2rem, calc((100cqw - 90rem) / 2 + 2rem));
+    }
+}
+
+/* A bar staying at the top of <main> while scrolling (e.g. back to the
+   overview): across its whole width, the content fading out below it (the
+   ::after, so the layout stays as without the bar). */
+.sticky-bar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    width: 100cqw;
+    margin-left: calc(50% - 50cqw);
+    /* as far from the top as the page content (p-6), resting or scrolled */
+    margin-top: -1.5rem;
+    padding-top: 1.5rem;
+    padding-inline: max(1.5rem, calc((100cqw - 80rem) / 2 + 1.5rem));
+    background: var(--color-zinc-50);
+
+    @variant sm {
+        padding-inline: max(2rem, calc((100cqw - 80rem) / 2 + 2rem));
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        top: 100%;
+        /* no higher than the gap to the content below: nothing is covered unscrolled */
+        height: 2rem;
+        pointer-events: none;
+        /* solid a little further below the button, then fading out */
+        background: linear-gradient(to bottom, var(--color-zinc-50) 0.75rem, transparent);
+    }
+
+    @variant dark {
+        background: var(--color-zinc-900);
+
+        &::after {
+            background: linear-gradient(to bottom, var(--color-zinc-900) 0.75rem, transparent);
+        }
+    }
+}
+
+/* The bar with the buttons of a form: across the whole width of <main> (its
+   container), the buttons in line with the content limited to max-w-7xl */
+.form-footer {
+    @apply py-6 mt-auto flex items-center justify-end gap-x-4 border-t border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800;
+    width: 100cqw;
+    margin-left: calc(50% - 50cqw);
+    padding-inline: max(1.5rem, calc((100cqw - 80rem) / 2 + 1.5rem));
+
+    @variant sm {
+        padding-inline: max(2rem, calc((100cqw - 80rem) / 2 + 2rem));
+    }
+}
+
+/* Rich text (Markdown content, legal texts) */
+
+.text h1,
+.legal h1 {
+    @apply text-2xl font-medium mb-4 pb-1 border-b border-zinc-200 dark:border-zinc-700;
+}
+
+.text h2,
+.legal h2 {
+    @apply text-xl font-medium mt-8 mb-4 pb-1 border-b border-zinc-200 dark:border-zinc-700;
+}
+
+.text h3,
+.legal h3 {
+    @apply text-lg font-medium mt-8 mb-4 pb-1 border-b border-zinc-200 dark:border-zinc-700;
+}
+
+.text p,
+.legal p {
+    @apply text-base mb-4;
+}
+
+.text a,
+.legal a {
+    @apply inline font-medium underline underline-offset-[6px] hover:decoration-current text-(--color-accent-content) decoration-[color-mix(in_oklab,var(--color-accent-content),transparent_80%)];
+}
+
+.text ul,
+.text ol,
+.legal ul,
+.legal ol {
+    @apply mb-4;
+}
+
+.text ul li,
+.legal ul li {
+    @apply ml-8 pl-1 list-disc;
+}
+
+.text ol li,
+.legal ol li {
+    @apply ml-8 pl-1 list-decimal;
+}
+
+.text li p,
+.legal li p {
+    @apply mb-2;
+}
+
+.text hr,
+.legal hr {
+    @apply my-6 border-zinc-200 dark:border-zinc-700;
+}
+
+.text blockquote,
+.legal blockquote {
+    @apply pl-4 border-l-[5px] border-zinc-200 dark:border-zinc-700 italic;
+}
+
+/* Flux */
+
+table th,
+table td {
+    @apply text-base! text-zinc-800! dark:text-white!;
+}
+
+table th {
+    @apply font-bold!;
+}
+
+ui-label,
+ui-legend {
+    @apply text-sm font-semibold! mb-2! text-zinc-600 dark:text-zinc-300;
+}
+
+ui-toast-group {
+    @apply mt-[5.5rem]!;
+}
+
+ui-sidebar ui-tooltip > a {
+    @apply h-10! -mx-3! w-[calc(100%_+_1.5rem)]!;
+}
+
+ui-sidebar ui-tooltip > a > div:last-of-type {
+    @apply text-base! font-medium! text-zinc-800 dark:text-white;
+}
+
+ui-sidebar ui-tooltip a svg {
+    @apply size-6!;
+}
+
+ui-modal dialog {
+    @apply mx-6 mb-6 sm:m-auto dark:bg-zinc-900!;
+}
+
+ui-modal .modal-header {
+    @apply mb-6 -mx-6 -mt-6 px-4 py-3 bg-zinc-100 dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 font-semibold!;
+}
+
+ui-modal button {
+    @apply -mt-2 -mr-2;
+}
+
+input:disabled {
+    @apply bg-zinc-100 dark:bg-zinc-800 cursor-not-allowed;
+}
+
+/* Custom Styles */
+
+legend {
+    @apply text-sm! mb-2! dark:text-zinc-300! font-medium!;
+}
+
+fieldset {
+    /* browsers give fieldsets the width of their widest content otherwise */
+    min-width: 0;
+    @apply divide-y divide-zinc-300 dark:divide-zinc-600 overflow-hidden rounded-b-lg bg-zinc-50 dark:bg-zinc-900 text-zinc-800 dark:text-white shadow-sm ring-1 ring-zinc-200 dark:ring-zinc-700;
+}
+
+fieldset legend {
+    @apply w-full px-4 py-3 mb-0! bg-zinc-100 dark:bg-zinc-800 text-base! font-bold ring-1 ring-zinc-200 dark:ring-zinc-700 rounded-t-lg border-b-0;
+}
+
+[x-cloak] {
+    display: none !important;
+}
+
+/* Accessibility: placeholders readable with 4.5:1 (Flux uses zinc-400) */
+
+[data-flux-select-placeholder],
+[data-flux-pillbox-placeholder] {
+    @apply text-zinc-500 dark:text-zinc-400;
+}
+
+[data-flux-tab]:not([data-selected]) {
+    @apply text-zinc-500! dark:text-white/70!;
+}
+
+[data-flux-control]::placeholder,
+[data-flux-control] input::placeholder,
+textarea::placeholder {
+    @apply text-zinc-500! dark:text-zinc-400!;
+}
+
+/* outside the administration the page headings are set like on stura-ilmenau.de */
+.public-layout h1[data-flux-heading] {
+    @apply font-heading font-bold;
+}
+
+/* the link to skip the navigation, visible when focused */
+.skip-link {
+    @apply sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-md focus:bg-white focus:px-4 focus:py-2 focus:font-semibold focus:text-zinc-900 focus:shadow-lg focus:outline-2 focus:outline-(--color-accent);
+}
+
+/* links in the editor like in the texts: the accent colour is readable in both modes */
+ui-editor [data-slot=content] a {
+    @apply text-(--color-accent-content)!;
+}
+
+/* Input groups with a fixed prefix (e.g. https://www.linkedin.com/company/):
+   on small screens the prefix goes above the input, so both stay readable */
+[data-flux-input-group-prefix] ~ [data-flux-input] input {
+    min-width: 0;
+}
+
+@media (width < 40rem) {
+    [data-flux-input-group]:has(> [data-flux-input-group-prefix]) {
+        flex-direction: column;
+    }
+
+    [data-flux-input-group-prefix] {
+        @apply py-1.5 text-sm! border-e rounded-t-lg! rounded-b-none! whitespace-normal break-all;
+    }
+
+    [data-flux-input-group-prefix] + [data-flux-input] [data-flux-group-target] {
+        @apply border-s! border-t-0! rounded-t-none! rounded-b-lg!;
+    }
+}
+

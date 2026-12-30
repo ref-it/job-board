@@ -1,0 +1,47 @@
+<?php
+
+/*
+ * Login, registration and profile of organisations
+ */
+
+return [
+    'dashboard' => 'Dashboard',
+    'logged_in' => 'You\'re logged in!',
+    'confirm_password' => 'Confirm Password',
+    'secure_area' => 'This is a secure area of the application. Please confirm your password before continuing.',
+    'password' => 'Password',
+    'confirm' => 'Confirm',
+    'forgot_password' => 'Forgot your password?',
+    'forgot_password_text' => 'Forgot your password? No problem. Just let us know your email address and we will email you a password reset link that will allow you to choose a new one.',
+    'email' => 'Email',
+    'send_reset_link' => 'Email Password Reset Link',
+    'log_in' => 'Log in',
+    'remember_me' => 'Remember me',
+    'register' => 'Register',
+    'name' => 'Name',
+    'already_registered' => 'Already registered?',
+    'reset_password' => 'Reset Password',
+    'verify_email' => 'Verify Email Address',
+    'verify_email_text' => 'Thanks for signing up! Before getting started, could you verify your email address by clicking on the link we just emailed to you? If you didn\'t receive the email, we will gladly send you another.',
+    'verification_link_sent_registration' => 'A new verification link has been sent to the email address you provided during registration.',
+    'resend_verification' => 'Resend Verification Email',
+    'log_out' => 'Log Out',
+    'profile' => 'Profile',
+    'delete_account' => 'Delete Account',
+    'delete_account_text' => 'Once your account is deleted, all of its resources and data will be permanently deleted. Before deleting your account, please download any data or information that you wish to retain.',
+    'delete_account_confirm' => 'Are you sure you want to delete your account?',
+    'delete_account_confirm_text' => 'Once your account is deleted, all of its resources and data will be permanently deleted. Please enter your password to confirm you would like to permanently delete your account.',
+    'cancel' => 'Cancel',
+    'update_password' => 'Update Password',
+    'update_password_text' => 'Ensure your account is using a long, random password to stay secure.',
+    'current_password' => 'Current Password',
+    'email_password_hint' => 'Only needed to change the email address.',
+    'new_password' => 'New Password',
+    'saved' => 'Saved.',
+    'save' => 'Save',
+    'profile_information' => 'Profile Information',
+    'profile_information_text' => 'Update your account\'s profile information and email address.',
+    'email_unverified' => 'Your email address is unverified.',
+    'resend_verification_link' => 'Click here to re-send the verification email.',
+    'verification_link_sent' => 'A new verification link has been sent to your email address.',
+];
