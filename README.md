@@ -12,6 +12,17 @@ Vorschaubild für soziale Netzwerke (`og-image.jpg`) werden ebenfalls aus `publi
 eingebunden, sofern vorhanden. Alle diese Dateien sind instanzspezifisch und per
 `.gitignore` vom Repository ausgeschlossen.
 
+## Seitentexte
+
+Startseite, Impressum, Datenschutzerklärung und Erklärung zur Barrierefreiheit sind nach der
+Installation leer. Administrator:innen tragen die Texte im Verwaltungsbereich ein (`/admin/info/start`
+und `/admin/info/legal`). Impressum und Datenschutzerklärung sollten vor der Veröffentlichung stehen.
+
+Alternativ übernimmt `php artisan migrate` beim ersten Mal Texte aus `database/data/texts/`, benannt
+nach Seite und Sprache: `start`, `imprint`, `privacy` oder `accessibility`, dazu `.de.html` oder
+`.en.html`. Spätere Änderungen an den Dateien haben keine Wirkung. Auch sie sind instanzspezifisch
+und per `.gitignore` ausgeschlossen.
+
 ## Nutzergruppen
 
 Es gibt zwei getrennte Nutzergruppen mit eigenen Tabellen und Guards:

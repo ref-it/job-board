@@ -1,6 +1,7 @@
 <?php
 
 use App\Livewire\Jobs\SubmitOffer;
+use App\Models\PageText;
 use App\Models\PlaceName;
 use App\Support\Geocoder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -59,6 +60,17 @@ function fakeOidcUser(array $claims = []): void
     ])->setAccessTokenResponseBody(['id_token' => 'id-token-value']);
 
     fakeOidcProvider()->shouldReceive('user')->andReturn($user);
+}
+
+/*
+|--------------------------------------------------------------------------
+| Page texts
+|--------------------------------------------------------------------------
+*/
+
+function setPageText(string $key, ?string $de, ?string $en = null): void
+{
+    PageText::updateOrCreate(['key' => $key], ['de' => $de, 'en' => $en]);
 }
 
 /*

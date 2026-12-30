@@ -7,18 +7,28 @@ use App\Models\Organization;
 use App\Models\PageText;
 use Livewire\Livewire;
 
-test('the pages start with the texts they had built in', function (string $key, string $url, string $text): void {
+test('the pages show their texts', function (string $key, string $url): void {
+    // the migration creates the entries, even without text files
     expect(PageText::where('key', $key)->exists())->toBeTrue();
 
-    $this->withSession(['language' => 'de'])->get($url)->assertOk()->assertSee($text);
+    setPageText($key, '<p>Eigener Seitentext</p>');
+
+    $this->withSession(['language' => 'de'])->get($url)->assertOk()->assertSee('Eigener Seitentext');
 })->with([
-    'start' => ['start', '/', 'Herzlich willkommen auf der Jobbörse'],
-    'imprint' => ['imprint', '/imprint', 'Zuständige Aufsichtsbehörde'],
-    'privacy' => ['privacy', '/privacy', 'personenbezogenen Daten'],
-    'accessibility' => ['accessibility', '/accessibility', 'Durchsetzungsverfahren'],
+    'start' => ['start', '/'],
+    'imprint' => ['imprint', '/imprint'],
+    'privacy' => ['privacy', '/privacy'],
+    'accessibility' => ['accessibility', '/accessibility'],
 ]);
 
+test('the pages work without texts', function (string $url): void {
+    PageText::query()->update(['de' => null, 'en' => null]);
+
+    $this->withSession(['language' => 'de'])->get($url)->assertOk()->assertDontSee('Hinweise');
+})->with(['/', '/imprint', '/privacy', '/accessibility']);
+
 test('administrators edit the start text, cleaned before it is stored', function (): void {
+    setPageText('start', '<p>Herzlich willkommen</p>');
     $admin = Admin::factory()->create();
     $this->actingAs($admin, 'admin');
 
@@ -71,6 +81,7 @@ test('the editors are shown to administrators only', function (string $url): voi
 })->with(['/admin/info/start', '/admin/info/legal']);
 
 test('the further offers on the start page are optional and edited with the notes', function (): void {
+    setPageText('start', '<p>Herzlich willkommen</p>');
     $this->withSession(['language' => 'de'])->get('/')->assertSee('Hinweise')->assertDontSee('Weitere Angebote');
 
     $this->actingAs(Admin::factory()->create(), 'admin');

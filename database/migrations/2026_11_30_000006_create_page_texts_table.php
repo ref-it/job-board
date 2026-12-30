@@ -7,7 +7,8 @@ use Illuminate\Support\Facades\Schema;
 
 /**
  * Texts administrators edit: the introduction on the start page and the legal
- * pages. They start with the texts the pages had built in before.
+ * pages. They start with the texts in database/data/texts, if there are any
+ * (instance-specific, not part of the repository), and empty otherwise.
  */
 return new class extends Migration
 {

@@ -30,3 +30,6 @@ yarn-error.log
 /public/favicon.svg
 /public/apple-touch-icon.png
 /public/og-image.jpg
+
+# Instance-specific page texts, read once by the migration
+/database/data/texts/*.html

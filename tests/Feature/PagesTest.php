@@ -43,12 +43,16 @@ it('renders the submit page', function (string $locale): void {
 })->with(['de', 'en']);
 
 it('shows the german start text for german visitors', function (): void {
+    setPageText('start', '<p>Herzlich willkommen</p>', '<p>Welcome to the job portal</p>');
+
     $this->withSession(['language' => 'de'])
         ->get('/')
         ->assertSee('Herzlich willkommen');
 });
 
 it('shows the english start text for english visitors', function (): void {
+    setPageText('start', '<p>Herzlich willkommen</p>', '<p>Welcome to the job portal</p>');
+
     $this->withSession(['language' => 'en'])
         ->get('/')
         ->assertSee('Welcome to the job portal');
