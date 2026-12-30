@@ -41,7 +41,7 @@ class SendNewsletter extends Command
             if ($jobOffers->isNotEmpty()) {
                 try {
                     Notification::route('mail', $subscription->email)
-                        ->notify((new NewsletterDigest($subscription, $jobOffers))->locale($subscription->locale));
+                        ->notify(new NewsletterDigest($subscription, $jobOffers)->locale($subscription->locale));
                     $sent++;
                 } catch (Throwable $exception) {
                     // the others still get theirs, this one again next time

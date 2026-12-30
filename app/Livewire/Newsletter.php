@@ -89,7 +89,7 @@ class Newsletter extends Component
         $subscription = NewsletterSubscription::firstWhere('email', $email);
 
         if ($subscription?->isConfirmed()) {
-            Notification::route('mail', $email)->notify((new NewsletterSettingsLink($subscription))->locale($subscription->locale));
+            Notification::route('mail', $email)->notify(new NewsletterSettingsLink($subscription)->locale($subscription->locale));
         } else {
             // new, or not yet confirmed: the latest choice counts
             $subscription ??= new NewsletterSubscription(['email' => $email]);
@@ -101,7 +101,7 @@ class Newsletter extends Component
                 'languages' => array_values($this->languages),
             ])->save();
 
-            Notification::route('mail', $email)->notify((new NewsletterConfirmation($subscription))->locale($subscription->locale));
+            Notification::route('mail', $email)->notify(new NewsletterConfirmation($subscription)->locale($subscription->locale));
         }
 
         $this->requested = true;

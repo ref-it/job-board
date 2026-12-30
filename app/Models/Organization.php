@@ -142,7 +142,7 @@ class Organization extends Authenticatable implements MustVerifyEmail
      */
     private function announcePublicChanges(): void
     {
-        $fields = array_values(array_filter(self::PUBLIC_FIELDS, fn (string $field): bool => $this->wasChanged($field)));
+        $fields = array_values(array_filter(self::PUBLIC_FIELDS, $this->wasChanged(...)));
         $address = config('jobs.notification_email');
 
         if ($fields === [] || $this->isBlocked() || ! is_string($address) || $address === '') {

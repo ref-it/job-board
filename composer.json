@@ -21,8 +21,8 @@
         "livewire/flux-pro": "^2.22",
         "livewire/livewire": "^4.0",
         "mews/captcha": "^3.5",
-        "mews/purifier": "^3.4",
-        "socialiteproviders/openidconnect": "^1.0"
+        "socialiteproviders/openidconnect": "^1.0",
+        "symfony/html-sanitizer": "^8.0"
     },
     "require-dev": {
         "driftingly/rector-laravel": "^2.7",
@@ -94,6 +94,10 @@
         ],
         "test": [
             "pest"
+        ],
+        "fix": [
+            "@rector",
+            "@lint"
         ],
         "check": [
             "@lint:check",

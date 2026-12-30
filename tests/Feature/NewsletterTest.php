@@ -100,7 +100,7 @@ test('subscribing stores the choice unconfirmed and asks to confirm it', functio
         ->and($subscription->token)->toHaveLength(64);
 
     expect(sentTo('student@example.org', NewsletterConfirmation::class))->toBeTrue();
-    $mail = (new NewsletterConfirmation($subscription))->toMail(new AnonymousNotifiable);
+    $mail = new NewsletterConfirmation($subscription)->toMail(new AnonymousNotifiable);
     expect($mail->actionUrl)->toBe(route('newsletter.confirm', $subscription->token));
 });
 
@@ -231,7 +231,7 @@ test('the newsletter mail can be unsubscribed from in the mail program', functio
     $subscription = NewsletterSubscription::factory()->confirmed()->create();
     $jobOffer = offerPublished('Werkstudium', today()->subDay()->toDateString());
 
-    $message = (new NewsletterDigest($subscription, collect([$jobOffer])))->toMail(new AnonymousNotifiable);
+    $message = new NewsletterDigest($subscription, collect([$jobOffer]))->toMail(new AnonymousNotifiable);
     $email = new Email;
     foreach ($message->callbacks as $callback) {
         $callback($email);

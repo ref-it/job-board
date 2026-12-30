@@ -4,7 +4,7 @@
 
 ### Voraussetzungen
 
-- PHP ab 8.4 mit den Erweiterungen `dom`, `fileinfo`, `gd`, `mbstring`, `openssl`, `zip` sowie
+- PHP ab 8.4.1 mit den Erweiterungen `dom`, `fileinfo`, `gd`, `mbstring`, `openssl`, `zip` sowie
   `pdo_mysql` (MariaDB) oder `pdo_pgsql` (PostgreSQL); `curl` wird empfohlen
 - [Composer](https://getcomposer.org) 2
 - Node.js 20.19+ oder ab 22.12, nur zum Bauen der Oberfläche
@@ -124,7 +124,7 @@ composer dev
 `composer dev` startet Webserver, Log-Ausgabe und Vite, die Anwendung läuft unter
 <http://localhost:8000>. Die Beispieldaten enthalten das Konto `test@example.com` mit dem Passwort
 `password`. E-Mails landen in `storage/logs/laravel.log`. `composer check` führt Codestil, Rector,
-PHPStan und Tests aus.
+PHPStan und Tests aus, `composer fix` behebt Meldungen von Rector und zum Codestil automatisch.
 
 ## Branding
 
