@@ -41,6 +41,11 @@ main > div {
     @apply max-w-[90rem];
 }
 
+/* the bar with the buttons ends the page: no gap between it and the footer */
+.public-layout main:has(.form-footer) > footer {
+    margin-top: 0;
+}
+
 .public-layout .sticky-bar,
 .public-layout .form-footer {
     padding-inline: max(1.5rem, calc((100cqw - 90rem) / 2 + 1.5rem));
