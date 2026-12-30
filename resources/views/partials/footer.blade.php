@@ -75,9 +75,8 @@
                     &copy; {{ date('Y') }} {{ $operatorName }}
                     <span aria-hidden="true" class="mx-1 text-zinc-500">·</span>
                 @endif
-                <flux:modal.trigger name="info">
-                    <button type="button" class="cursor-pointer text-zinc-300 hover:text-white hover:underline underline-offset-4">{{ __('messages.about') }}</button>
-                </flux:modal.trigger>
+                {{-- the EUPL asks for access to the source code, also of a service --}}
+                <a href="https://github.com/ref-it/job-board" target="_blank" rel="noopener noreferrer" class="text-zinc-300 hover:text-white hover:underline underline-offset-4">{{ __('messages.source_code') }} (EUPL 1.2)</a>
             </div>
             <nav aria-label="{{ __('messages.legal') }}" class="flex flex-wrap gap-3 text-sm">
                 @foreach (['imprint' => 'imprint', 'privacy' => 'privacy_policy', 'accessibility' => 'accessibility'] as $route => $label)

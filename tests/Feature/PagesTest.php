@@ -57,3 +57,16 @@ it('shows the english start text for english visitors', function (): void {
         ->get('/')
         ->assertSee('Welcome to the job portal');
 });
+
+it('shows the information about the app in the administration only, the source code everywhere', function (): void {
+    foreach (['/', '/register'] as $url) {
+        $this->withSession(['language' => 'de'])->get($url)->assertOk()->assertDontSee('Über die Jobbörse')->assertSee('https://github.com/ref-it/job-board');
+    }
+
+    $this->actingAs(Admin::factory()->create(), 'admin')
+        ->withSession(['language' => 'de'])
+        ->get('/admin/jobs')
+        ->assertOk()
+        ->assertSee('Über die Jobbörse')
+        ->assertSee('EUPL');
+});

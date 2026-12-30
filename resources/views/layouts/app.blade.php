@@ -33,7 +33,9 @@
             </flux:toast.group>
         @endpersist
 
-        @include('partials.info')
+        @unless ($public)
+            @include('partials.info')
+        @endunless
 
         @livewireScripts
         @fluxScripts

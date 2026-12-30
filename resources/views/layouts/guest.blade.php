@@ -19,8 +19,6 @@
             </main>
         </div>
 
-        @include('partials.info')
-
         @livewireScripts
         @fluxScripts
     </body>

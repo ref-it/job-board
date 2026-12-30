@@ -58,6 +58,9 @@
                         @csrf
                         <flux:navmenu.item type="submit" icon="log-out">{{ __('messages.logout') }}</flux:navmenu.item>
                     </form>
+                @endif
+
+                @if ($admin && $organization)
                     <flux:navmenu.separator />
                 @endif
 
@@ -77,14 +80,14 @@
                     <flux:navmenu.item icon="user-plus" href="{{ route('register') }}">{{ __('messages.register') }}</flux:navmenu.item>
                 @endif
 
-                <flux:navmenu.separator />
-
-                <flux:modal.trigger name="info">
-                    <flux:navmenu.item icon="info">{{ __('messages.about') }} &hellip;</flux:navmenu.item>
-                </flux:modal.trigger>
-
                 {{-- the public pages have the legal pages in the footer --}}
                 @unless ($public ?? false)
+                    <flux:navmenu.separator />
+
+                    <flux:modal.trigger name="info">
+                        <flux:navmenu.item icon="info">{{ __('messages.about') }} &hellip;</flux:navmenu.item>
+                    </flux:modal.trigger>
+
                     <flux:navmenu.separator />
 
                     <flux:navmenu.item wire:navigate href="{{ route('imprint') }}">{{ __('messages.imprint') }}</flux:navmenu.item>
