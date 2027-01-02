@@ -242,7 +242,7 @@ return [
     'distance_km' => 'ca. :km km',
     'place_not_found' => 'Der Ort wurde nicht gefunden, daher wird nach dem Namen gesucht.',
     'search_place' => 'Ort suchen',
-    'place_search_by' => 'Ortssuche:',
+    'place_data' => 'Ortsdaten:',
     'sort_by' => 'Sortieren nach',
     'sort_newest' => 'Neueste zuerst',
     'sort_ending' => 'Läuft bald ab',

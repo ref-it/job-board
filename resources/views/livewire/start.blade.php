@@ -54,8 +54,9 @@
                              right away: the radius only applies after "Suchen" --}}
                         @if ($placesAvailable)
                             <flux:text class="ms-auto text-xs">
-                                {{ __('messages.place_search_by') }}
+                                {{ __('messages.place_data') }}
                                 <flux:link href="https://www.geonames.org/" target="_blank" rel="noopener noreferrer" class="text-xs!">GeoNames</flux:link>
+                                (<flux:link href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer license" class="text-xs!">CC-BY 4.0</flux:link>)
                             </flux:text>
                         @endif
                     </div>

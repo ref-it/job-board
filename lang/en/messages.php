@@ -242,7 +242,7 @@ return [
     'distance_km' => 'approx. :km km',
     'place_not_found' => 'The place was not found, so it is searched by name.',
     'search_place' => 'Search place',
-    'place_search_by' => 'Place search:',
+    'place_data' => 'Place data:',
     'sort_by' => 'Sort by',
     'sort_newest' => 'Newest first',
     'sort_ending' => 'Ending soon',
